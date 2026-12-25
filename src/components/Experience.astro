@@ -5,8 +5,23 @@ const experiences = [
     company: "Om Enterprises",
     role: "Full Stack Developer",
     period: "April 2025 - Present",
-    technologies: ["Next.js", "MERN Stack", "Flutter", "React Native", "Expo", "Hono.js", "Node.js", "TypeScript", "Prisma", "Tailwind CSS", "Zustand",
-      "motion", "React Query", "Om Storage", "JWT", "Nodemailer", "shadcn/ui"
+    technologies: [
+      "Next.js",
+      "MERN Stack",
+      "Flutter",
+      "React Native",
+      "Expo",
+      "Hono.js",
+      "Node.js",
+      "TypeScript",
+      "Prisma",
+      "Tailwind CSS",
+      "Zustand",
+      "motion",
+      "React Query",
+      "JWT",
+      "Nodemailer",
+      "shadcn/ui",
     ],
     description:
       "Developing scalable web applications and cross-platform mobile apps using Next.js, MERN Stack, Flutter, and React Native with Expo. Built responsive admin dashboards, authentication systems, APIs, and modern UI/UX experiences while integrating state management, real-time features, and backend services.",
@@ -17,60 +32,60 @@ const experiences = [
     role: "Full Stack Developer (Internship)",
     period: "3 Month Internship",
     technologies: ["MongoDB", "Express.js", "React", "Node.js", "Tailwind CSS"],
-    description: "Developed and maintained full-stack web applications using the MERN stack. Built responsive and user-friendly interfaces with React and Tailwind CSS, while creating RESTful APIs and backend services using Node.js and Express.js. ",
+    description:
+      "Developed and maintained full-stack web applications using the MERN stack. Built responsive and user-friendly interfaces with React and Tailwind CSS, while creating RESTful APIs and backend services using Node.js and Express.js. ",
     current: false,
   },
 ];
 ---
 
-<section id="experience" class=" px-4">
+<section id="experience" class="px-4">
   <div class="max-w-4xl mx-auto">
     <div class="mb-6">
       <h2 class="text-xl md:text-2xl font-bold mb-3 text-[var(--text-primary)]">
         Work Experience
       </h2>
-      <p class="text-[var(--text-secondary)] text-xs">My professional journey</p>
+      <p class="text-[var(--text-secondary)] text-xs">
+        My professional journey
+      </p>
     </div>
 
-    <div class="relative  space-y-12">
-      {
-        experiences.map((exp) => (
-          <div class="relative">
-            
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-              <h3 class="text-md font-bold text-[var(--text-primary)]">
-                {exp.role}
-              </h3>
-              <span class="text-xs text-[var(--text-secondary)] font-mono mt-1 sm:mt-0">
-                {exp.period}
-              </span>
-            </div>
-            
-            <div class="mb-1">
-              <span class="text-sm font-medium text-[var(--text-secondary)]">
-                {exp.company}
-              </span>
-              {exp.current && (
-                <span class="ml-3 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--bg-secondary)] text-[var(--text-primary)]">
-                  Present
-                </span>
-              )}
-            </div>
-
-            <p class="text-[var(--text-secondary)] mb-4 leading-relaxed max-w-2xl text-xs">
-              {exp.description}
-            </p>
-
-            <div class="flex flex-wrap gap-2">
-              {exp.technologies.map((tech) => (
-                <span class="px-2.5 py-1 text-xs border border-[var(--border-color)] rounded-full text-[var(--text-secondary)] bg-[var(--bg-secondary)]">
-                  {tech}
-                </span>
-              ))}
-            </div>
+    <div class="relative space-y-12">
+      {experiences.map((exp) => (
+        <div class="relative">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+            <h3 class="text-md font-bold text-[var(--text-primary)]">
+              {exp.role}
+            </h3>
+            <span class="text-xs text-[var(--text-secondary)] font-mono mt-1 sm:mt-0">
+              {exp.period}
+            </span>
           </div>
-        ))
-      }
+
+          <div class="mb-1">
+            <span class="text-sm font-medium text-[var(--text-secondary)]">
+              {exp.company}
+            </span>
+            {exp.current && (
+              <span class="ml-3 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[var(--bg-secondary)] text-[var(--text-primary)]">
+                Present
+              </span>
+            )}
+          </div>
+
+          <p class="text-[var(--text-secondary)] mb-4 leading-relaxed max-w-2xl text-xs">
+            {exp.description}
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            {exp.technologies.map((tech) => (
+              <span class="px-2.5 py-1 text-xs border border-[var(--border-color)] rounded-full text-[var(--text-secondary)] bg-[var(--bg-secondary)]">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>
