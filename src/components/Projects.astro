@@ -1,38 +1,80 @@
 ---
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  tech?: string[];
+  link?: string;
+  github?: string;
+  image?: string;
+  isMobileApp?: boolean;
+}
 
+const clientProjects: Project[] = [
   {
-    title: "Dilbagh Sweets",
+    title: "Dilbagh Sweets (E-commerce Website & Mobile App)",
     description:
-      "A complete e-commerce website for sweets and bakery products, designed to provide customers with a smooth and engaging online shopping experience. The platform includes product categories, detailed product pages, secure user authentication, shopping cart and checkout functionality, online payment integration, and order management features. ",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "React Query", "Zustand", "shadcn/ui", "motion", "Prisma", "Hono.js", "Node.js", "JWT", "Nodemailer", "Om Storage"],
+      "Developed a complete e-commerce website and Android app for ordering sweets, bakery items, snacks, and gift packs. Implemented product categories, detailed product pages, search and filters, secure user authentication, cart, wishlist, and checkout with online payments, including HDFC payment gateway integration on the website. Added order management, product availability management, and real-time order tracking, with a responsive, performance-optimized UI for web and mobile users.",
+    tech: [
+      "Next.js",
+      "React",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Hono.js",
+      "Prisma",
+      "OM Storage",
+      "Watermelon DB",
+      "JWT",
+      "React Query",
+      "Zustand",
+      "HDFC Payment Gateway",
+      "shadcn/ui",
+      "Nodemailer",
+    ],
     link: "https://dilbaghsweets.com",
     github: "https://github.com/Deepakcodez/dilbaghsweets",
     image: "/images/dilbagh.png",
     isMobileApp: true,
   },
-     {
-    title: "Coyote Cricket",
-    description:
-      "An e-commerce website focused on cricket accessories and equipment, featuring product categories, detailed product pages, and a clean UI for sports enthusiasts.",
-    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Mongo DB", "React Query", "Zustand", "shadcn/ui", "motion", "Cloudinary"],
-    link: "https://www.coyotecricket.com",
-    github: "https://github.com/Muskan-7867/coyete-cricket",
-    image: "/images/coyote.png",
-  },
-
- 
   {
-    title: "Banarsi Lehnga House",
+    title: "Kulwinder Teg (Singer Portfolio & Music Website)",
     description:
-      "Banarsi Lehnga House is a comprehensive e-commerce platform designed for the sale of ethnic Indian wear, specializing in Banarasi lehengas, sarees, and related traditional apparel.  ",
-    tech: ["Next.js", "Tailwind CSS", "TypeScript", "shadcn/ui", "motion"],
-    link: "https://banarsilehngahouse.com",
-    github: "https://github.com/Muskan-7867/Banarasi-lehanga",
-    image: "/images/banarasi.png",
+      "Developed a premium artist portfolio website for Punjabi singer, lyricist, and composer Kulwinder Teg to showcase his musical journey, original songs, and artistic identity. The platform features an interactive discography, featured music releases, music video integration, Spotify connectivity, artist biography, photo gallery, and enquiry section. Designed with a modern visual experience to strengthen the artist's digital presence and connect with music fans worldwide.",
+    tech: ["Astro", "Tailwind CSS", "GSAP", "Nodemailer"],
+    link: "",
+    github: "https://github.com/Muskan-7867/kulwinder-teg",
   },
-    {
-    title: "Snap Passport",
+  {
+    title: "Super Gloss (Automotive Protection Website)",
+    description:
+      "Developed a premium automotive website for showcasing professional vehicle protection and detailing services. The platform features multiple product categories, including Paint Protection Film (PPF), ceramic window tints, and TPU Color PPF. Implemented interactive product showcases, vehicle transformation galleries, before-and-after comparisons, customer testimonials, video galleries, and detailed warranty information.",
+    tech: ["Astro", "Tailwind CSS", "Nodemailer", "GSAP", "takumi-pdf", "Better Auth"],
+    link: "",
+    github: "https://github.com/Muskan-7867/super_gloss",
+  },
+  {
+    title: "Wipidia (Knowledge & Technology Platform)",
+    description:
+      "Developed an open-access platform that publishes informative, research-driven articles, practical guides, and the latest insights across technology, web development, AI engineering, digital marketing, and SEO.",
+    tech: ["Next.js", "Tailwind CSS"],
+    link: "https://wipidia.com",
+    github: "https://github.com/Muskan-7867/wipidia",
+  },
+];
+
+const personalProjects: Project[] = [
+  {
+    title: "Memecraft (Meme Maker & Template Editor)",
+    description:
+      "Developed an interactive online meme creation platform that allows users to create and customize memes using ready-made templates. Implemented template browsing with search and category-based filtering, along with a customizable editing canvas supporting text, images, stickers, and layer management. Added options for adjusting text positioning, canvas backgrounds, image formats, and output resolutions, providing users with a flexible and user-friendly meme creation experience.",
+    tech: ["TanStack Start", "Fabric.js", "Tailwind CSS"],
+    link: "https://memecraft.muskandev.in",
+    github: "https://github.com/Muskan-7867/memecraft",
+  },
+  {
+    title: "Snap Passport (Passport Photo Generator)",
     description:
       "Snap Passport is a comprehensive platform designed for the sale and creation of passport photos, offering users a fast and convenient way to generate professional passport-sized images online. The platform includes features such as AI-based photo cropping and background adjustment, multiple country-specific passport size formats, secure image upload and processing, instant preview generation, and high-quality downloadable prints.",
     tech: ["Next.js", "Tailwind CSS", "TypeScript", "shadcn/ui", "motion"],
@@ -41,79 +83,90 @@ const projects = [
     image: "/images/snap.png",
   },
 ];
+
+const projectSections = [
+  {
+    heading: "Clients Projects",
+    projects: clientProjects,
+  },
+  {
+    heading: "Personal Projects",
+    projects: personalProjects,
+  },
+];
 ---
 <section id="projects" class="py-20 px-4">
-  <div class="max-w-7xl mx-auto space-y-6">
-
-      <div class="mb-6">
+  <div class="max-w-7xl mx-auto space-y-10">
+    <div class="mb-6">
       <h2 class="text-xl md:text-2xl font-bold mb-3 text-[var(--text-primary)]">
         Projects
       </h2>
       <p class="text-[var(--text-secondary)] text-xs">Some of my recent work</p>
     </div>
-    {projects.map((project, index) => (
-      <div
-       
-        class="flex items-center rounded-lg transition-transform "
-      >
-        <!-- Image on the left -->
-        {/* <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex-shrink-0 w-24 h-24 md:w-52 md:h-38 overflow-hidden rounded-lg"
-          aria-label={`View ${project.title}`}
-        >
-          <img
-            src={project.image}
-            alt={project.title}
-            class="w-full h-full object-cover"
-          />
-        </a> */}
 
-        <!-- Text content on the right -->
-        <div class=" flex-1 flex flex-col justify-between h-full">
-          <div>
-            <h3 class="text-lg font-semibold text-[var(--text-primary)] mb-1">{project.title}</h3>
-            <p class="text-xs text-[var(--text-secondary)] mb-4">{project.description}</p>
-            <!-- Tags / Tech Stack -->
-            <div class="flex flex-wrap gap-1 mb-2">
-              {project.tech.map((t, idx) => (
-                <span
-                  class="text-[10px] px-3 py-1 rounded-full bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-color)] cursor-pointer"
-                >
-                  {t}
-                </span>
-              ))}
+    {projectSections.map((section) => (
+      <div class="space-y-6">
+        <h3 class="text-base md:text-lg font-semibold text-[var(--text-primary)] border-b border-[var(--border-color)] pb-2">
+          {section.heading}
+        </h3>
+
+        <div class="space-y-6">
+          {section.projects.map((project) => (
+            <div class="flex items-center rounded-lg transition-transform">
+              <div class="flex-1 flex flex-col justify-between h-full">
+                <div>
+                  <h4 class="text-lg font-semibold text-[var(--text-primary)] mb-1">
+                    {project.title}
+                  </h4>
+                  <p class="text-xs text-[var(--text-secondary)] mb-4">
+                    {project.description}
+                  </p>
+                  {project.tech && project.tech.length > 0 && (
+                    <div class="flex flex-wrap gap-1 mb-2">
+                      {project.tech.map((t) => (
+                        <span class="text-[10px] px-3 py-1 rounded-full bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-color)] cursor-pointer">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {(project.github || project.link) && (
+                  <div class="flex justify-between items-center mt-4">
+                    {project.github ? (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-color)]"
+                      >
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                        Source
+                      </a>
+                    ) : (
+                      <span />
+                    )}
+                    {project.link && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-color)] hover:gap-3 transition-all"
+                      >
+                        Visit Site
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-
-          <!-- Action buttons -->
-          <div class="flex justify-between items-center mt-4">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-color)]"
-            >
-              <!-- GitHub Icon -->
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-              Source
-            </a>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-color)] hover:gap-3 transition-all"
-            >
-              Visit Site
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     ))}
