@@ -1,5 +1,60 @@
 ---
 import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = "Muskan | Full Stack Developer Portfolio",
+  description = "Full Stack Developer specializing in Next.js, Astro, TanStack Start, React, Node.js, Hono.js, and React Native. Explore my client work, personal projects, and experience.",
+  image = "/images/home.png",
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://muskandev.in");
+const canonicalURL = new URL(Astro.url.pathname, siteUrl);
+const ogImageURL = new URL(image, siteUrl);
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Muskan - Full Stack Developer Portfolio",
+      url: siteUrl.toString(),
+    },
+    {
+      "@type": "Person",
+      name: "Muskan",
+      jobTitle: "Full Stack Developer",
+      url: siteUrl.toString(),
+      email: "mailto:muskanloach984@gmail.com",
+      sameAs: [
+        "https://github.com/Muskan-7867",
+        "https://www.linkedin.com/in/muskan-loach-70a956288",
+      ],
+      knowsAbout: [
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Astro",
+        "TanStack Start",
+        "React Native",
+        "Expo",
+        "Tailwind CSS",
+        "Node.js",
+        "Express.js",
+        "Hono.js",
+        "Prisma",
+        "PostgreSQL",
+        "MongoDB",
+      ],
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -11,25 +66,37 @@ import "../styles/global.css";
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- SEO Meta Tags -->
-    <title>Muskan - Full Stack Developer Portfolio</title>
-    <meta
-      name="description"
-      content="Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies. View my work experience and projects."
-    />
+    <!-- Primary SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="Full Stack Developer, React, Next.js, Node.js, MERN Stack, Web Developer, Muskan"
+      content="Muskan, Full Stack Developer, Web Developer, React, Next.js, Astro, TanStack Start, TypeScript, Node.js, Hono.js, React Native, Expo, Portfolio"
     />
     <meta name="author" content="Muskan" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL.toString()} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Muskan - Full Stack Developer" />
-    <meta
-      property="og:description"
-      content="Full Stack Developer specializing in React, Next.js, Node.js, and modern web technologies."
-    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:site_name" content="Muskan Portfolio" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImageURL.toString()} />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.toString()} />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
     <script is:inline>
       // Initialize theme before page renders to prevent flash
